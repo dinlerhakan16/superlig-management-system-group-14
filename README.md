@@ -65,7 +65,7 @@ All user passwords are stored hashed with **bcrypt**. Two distinct roles are enf
 | Role | Username | Password | Permissions |
 | :--- | :--- | :--- | :--- |
 | **Admin** | `admin_tff` | `Admin123!` | Full access: View, Insert, Update, and Delete records |
-| **Standard User (Viewer)** | `fan_user` | `Viewer123!` | Read-only access: View clubs, players, matches, standings, and analytics |
+| **Standard User (Viewer)** | `user` | `Viewer123!` | Read-only access: View clubs, players, matches, standings, and analytics |
 
 ---
 
