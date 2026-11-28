@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: superlig_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: superlig
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: superlig_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d superlig"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: ./web
+    container_name: superlig_web
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:superlig_password@db:5432/superlig
+      SECRET_KEY: cmpe341-superlig-secret-key
+
+volumes:
+  pgdata:
