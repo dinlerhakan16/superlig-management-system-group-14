@@ -50,7 +50,7 @@ All user passwords are stored hashed with **bcrypt**. The application enforces R
 | Role | Username | Password | Permissions |
 | :--- | :--- | :--- | :--- |
 | **Admin** | `admin_tff` | `Admin123!` | Full access: View, Insert, Update, and Delete Clubs, Players, Matches, and Goals |
-| **Standard User (Viewer)** | `fan_alperen` | `Viewer123!` | Read-only access: View Clubs, Players, Matches, Standings, and Analytics |
+| **Standard User (Viewer)** | `fan_user` | `Viewer123!` | Read-only access: View Clubs, Players, Matches, Standings, and Analytics |
 
 ---
 
