@@ -87,17 +87,20 @@ CREATE INDEX idx_standing_points ON Standing(season_id, points DESC);
 INSERT INTO Stadium (name, city, capacity) VALUES
 ('Atatürk Olimpiyat', 'İstanbul', 76000),
 ('Şükrü Saracoğlu', 'İstanbul', 50500),
+('Akyazı Stadyumu', 'Trabzon', 41000),
 ('Türk Telekom', 'Ankara', 55000);
 
 INSERT INTO Club (name, city, founded_year, stadium_id) VALUES
 ('Galatasaray', 'İstanbul', 1905, 1),
 ('Fenerbahçe', 'İstanbul', 1907, 2),
-('Ankaragücü', 'Ankara', 1910, 3);
+('Trabzonspor', 'Trabzon', 1967,3),    
+('Ankaragücü', 'Ankara', 1910, 4);
 
 INSERT INTO Player (name, position, birth_date, nationality, club_id) VALUES
 ('Mauro Icardi', 'Forward', '1993-02-19', 'Argentina', 1),
 ('Dusan Tadic', 'Winger', '1988-11-20', 'Serbia', 2),
-('Ali Sowe', 'Forward', '1994-06-14', 'Gambia', 3);
+('Anthony Nwakaeme', 'Winger', '1989-03-21', 'Nigeria', 3),
+('Ali Sowe', 'Forward', '1994-06-14', 'Gambia', 4);
 
 INSERT INTO Referee (name, license_no) VALUES
 ('Halil Umut Meler', 'TR-001'),
