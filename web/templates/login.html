@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Turkish Super Lig DBMS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white text-center py-3">
+          <h4 class="mb-0">Turkish Super Lig DBMS</h4>
+          <small class="text-secondary">CMPE341 — PostgreSQL 17 &amp; Flask</small>
+        </div>
+        <div class="card-body p-4">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+            {% endfor %}
+          {% endwith %}
+
+          <form method="POST" action="{{ url_for('login') }}">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Username</label>
+              <input type="text" name="username" class="form-control" placeholder="e.g. admin_tff" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Password</label>
+              <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Log In</button>
+          </form>
+
+          <hr class="my-4">
+          <p class="small text-muted mb-2"><strong>Test Accounts (bcrypt hashed):</strong></p>
+          <ul class="small text-muted mb-3">
+            <li><strong>Admin (Full CRUD):</strong> <code>admin_tff</code> / <code>Admin123!</code></li>
+            <li><strong>Viewer (Read-Only):</strong> <code>user</code> / <code>Viewer123!</code></li>
+          </ul>
+
+          <details>
+            <summary class="small text-primary" style="cursor:pointer;">Register a new Viewer account</summary>
+            <form method="POST" action="{{ url_for('register') }}" class="mt-2">
+              <div class="mb-2">
+                <input type="text" name="username" class="form-control form-control-sm" placeholder="New username" required>
+              </div>
+              <div class="mb-2">
+                <input type="password" name="password" class="form-control form-control-sm" placeholder="New password (min 4 chars)" required>
+              </div>
+              <button type="submit" class="btn btn-outline-secondary btn-sm w-100">Register as Viewer</button>
+            </form>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
