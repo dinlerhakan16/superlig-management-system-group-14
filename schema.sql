@@ -172,7 +172,7 @@ EXECUTE FUNCTION fn_log_player_transfer();
 
 -- C) FUNCTION 1 (LANGUAGE sql - RETURNS TABLE): Kulübün golcülerini listeler
 CREATE OR REPLACE FUNCTION get_club_scorers(p_club_id INT)
-RETURNS TABLE (player_name VARCHAR, position VARCHAR, total_goals BIGINT)
+RETURNS TABLE (player_name VARCHAR, player_position VARCHAR, total_goals BIGINT)
 LANGUAGE sql
 AS $$
     SELECT p.name, p.position, COUNT(g.goal_id)
