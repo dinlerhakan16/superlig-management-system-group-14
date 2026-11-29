@@ -10,9 +10,9 @@ Atılım University — 2026–2027 Fall Semester
 
 | Full Name | Student ID |
 | :--- | :--- |
-| Hakan Dinler | `[Student ID]` |
-| Ata Türkbey | `[Student ID]` |
-| Alperen Şimşir | `[Student ID]` |
+| Hakan Dinler | `21243510156` |
+| Ata Türkbey | `23243510077` |
+| Alperen Şimşir | `23243510054` |
 
 ---
 
