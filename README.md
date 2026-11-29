@@ -35,7 +35,7 @@ This project aims to design, implement, and deploy a relational database system 
 Make sure **Docker Desktop** (or Docker Engine with Docker Compose) is running, then clone the repository and start the stack:
 
 ```bash
-git clone https://github.com/<GITHUB_USERNAME>/Turkish-football-league-group-14.git
+git clone https://github.com/dinlerhakan16/superlig-management-system-group-14
 cd Turkish-football-league-group-14
 docker compose up -d
 ```
