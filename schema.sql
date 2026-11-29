@@ -396,3 +396,24 @@ ORDER BY st.points DESC, st.goal_diff DESC;
 SELECT * FROM get_club_scorers(4);
 SELECT get_club_squad_value(1) AS galatasaray_kadro_degeri;
 CALL get_club_season_points(4, 1, NULL);
+-- Sample transfer history
+DO $$
+DECLARE
+    test_id INT;
+BEGIN
+    INSERT INTO Player
+        (name, position, nationality, club_id, market_value)
+    VALUES
+        ('Demo Player', 'Forward', 'Turkey', 1, 0)
+    RETURNING player_id INTO test_id;
+
+    UPDATE Player SET club_id = 2
+    WHERE player_id = test_id;
+
+    UPDATE Player SET club_id = 3
+    WHERE player_id = test_id;
+
+    UPDATE Player SET club_id = 4
+    WHERE player_id = test_id;
+END;
+$$;

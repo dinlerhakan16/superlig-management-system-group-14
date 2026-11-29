@@ -38,8 +38,9 @@ def init_auth_table():
         );
     """)
     seed_users = [
-        ("admin_tff", "Admin123!", "admin"),
-        ("user", "Viewer123!", "viewer"),
+    ("admin_tff", "Admin123!", "admin"),
+    ("user", "Viewer123!", "viewer"),
+    ("viewer2", "Viewer456!", "viewer"),
     ]
     for username, plain_pw, role in seed_users:
         cur.execute("SELECT 1 FROM app_users WHERE username = %s", (username,))
