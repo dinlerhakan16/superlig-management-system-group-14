@@ -4,63 +4,141 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login — Turkish Super Lig DBMS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 55%, #020617 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 1.25rem;
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+    .login-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #b91c1c 100%);
+      padding: 2rem 1.75rem 1.75rem;
+      text-align: center;
+      color: #fff;
+    }
+    .brand-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+      backdrop-filter: blur(6px);
+    }
+    .form-control {
+      border-radius: 0.65rem;
+      padding: 0.65rem 0.9rem;
+      border-color: #cbd5e1;
+    }
+    .form-control:focus {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 0.2rem rgba(29, 78, 216, 0.15);
+    }
+    .btn-login {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      border: none;
+      border-radius: 0.65rem;
+      padding: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .btn-login:hover {
+      background: linear-gradient(135deg, #1e40af, #1e3a8a);
+    }
+    .cred-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.84rem;
+    }
+  </style>
 </head>
-<body class="bg-light">
-<div class="container py-5">
-  <div class="row justify-content-center">
-    <div class="col-md-5">
-      <div class="card shadow-sm border-0">
-        <div class="card-header bg-dark text-white text-center py-3">
-          <h4 class="mb-0">Turkish Super Lig DBMS</h4>
-          <small class="text-secondary">CMPE341 — PostgreSQL 17 &amp; Flask</small>
+<body>
+  <div class="login-card">
+    <div class="login-header">
+      <div class="brand-icon"><i class="bi bi-trophy-fill text-warning"></i></div>
+      <h4 class="fw-bold mb-1">Turkish Super Lig DBMS</h4>
+      <div class="small text-white-50">CMPE341 &bull; PostgreSQL 17 &amp; Flask</div>
+    </div>
+
+    <div class="p-4">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show py-2 small rounded-3" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close btn-sm" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endwith %}
+
+      <form method="POST" action="{{ url_for('login') }}">
+        <div class="mb-3">
+          <label class="form-label small fw-semibold text-secondary">Username</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0 text-secondary"><i class="bi bi-person"></i></span>
+            <input type="text" name="username" class="form-control border-start-0" placeholder="e.g. admin_tff" required>
+          </div>
         </div>
-        <div class="card-body p-4">
-          {% with messages = get_flashed_messages(with_categories=true) %}
-            {% for category, message in messages %}
-              <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
-                {{ message }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-              </div>
-            {% endfor %}
-          {% endwith %}
+        <div class="mb-4">
+          <label class="form-label small fw-semibold text-secondary">Password</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0 text-secondary"><i class="bi bi-lock"></i></span>
+            <input type="password" name="password" class="form-control border-start-0" placeholder="Enter password" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-login w-100">
+          <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+        </button>
+      </form>
 
-          <form method="POST" action="{{ url_for('login') }}">
-            <div class="mb-3">
-              <label class="form-label fw-semibold">Username</label>
-              <input type="text" name="username" class="form-control" placeholder="e.g. admin_tff" required>
-            </div>
-            <div class="mb-3">
-              <label class="form-label fw-semibold">Password</label>
-              <input type="password" name="password" class="form-control" placeholder="Enter password" required>
-            </div>
-            <button type="submit" class="btn btn-primary w-100">Log In</button>
-          </form>
-
-          <hr class="my-4">
-          <p class="small text-muted mb-2"><strong>Test Accounts (bcrypt hashed):</strong></p>
-          <ul class="small text-muted mb-3">
-            <li><strong>Admin (Full CRUD):</strong> <code>admin_tff</code> / <code>Admin123!</code></li>
-            <li><strong>Viewer (Read-Only):</strong> <code>user</code> / <code>Viewer123!</code></li>
-          </ul>
-
-          <details>
-            <summary class="small text-primary" style="cursor:pointer;">Register a new Viewer account</summary>
-            <form method="POST" action="{{ url_for('register') }}" class="mt-2">
-              <div class="mb-2">
-                <input type="text" name="username" class="form-control form-control-sm" placeholder="New username" required>
-              </div>
-              <div class="mb-2">
-                <input type="password" name="password" class="form-control form-control-sm" placeholder="New password (min 4 chars)" required>
-              </div>
-              <button type="submit" class="btn btn-outline-secondary btn-sm w-100">Register as Viewer</button>
-            </form>
-          </details>
+      <div class="cred-box mt-4">
+        <div class="fw-semibold text-dark mb-1"><i class="bi bi-shield-lock me-1 text-primary"></i>Demo Accounts (bcrypt)</div>
+        <div class="d-flex justify-content-between text-secondary mb-1">
+          <span><strong>Admin:</strong> <code>admin_tff</code></span>
+          <span><code>Admin123!</code></span>
+        </div>
+        <div class="d-flex justify-content-between text-secondary">
+          <span><strong>Viewer:</strong> <code>user</code></span>
+          <span><code>Viewer123!</code></span>
         </div>
       </div>
+
+      <details class="mt-3">
+        <summary class="small fw-medium text-primary" style="cursor:pointer;">
+          <i class="bi bi-person-plus me-1"></i>Create a new Viewer account
+        </summary>
+        <form method="POST" action="{{ url_for('register') }}" class="mt-2 pt-2 border-top">
+          <div class="mb-2">
+            <input type="text" name="username" class="form-control form-control-sm" placeholder="New username" required>
+          </div>
+          <div class="mb-2">
+            <input type="password" name="password" class="form-control form-control-sm" placeholder="Password (min 4 chars)" required>
+          </div>
+          <button type="submit" class="btn btn-outline-primary btn-sm w-100 fw-semibold">Register as Viewer</button>
+        </form>
+      </details>
     </div>
   </div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
