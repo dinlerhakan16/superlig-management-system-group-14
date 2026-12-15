@@ -104,11 +104,48 @@ RETURNS TRIGGER
 LANGUAGE plpgsql
 AS $$
 DECLARE
-    home_pts INT := 0;
-    away_pts INT := 0;
+    home_pts INT := 0; away_pts INT := 0;
     home_w INT := 0; home_d INT := 0; home_l INT := 0;
     away_w INT := 0; away_d INT := 0; away_l INT := 0;
 BEGIN
+
+    IF TG_OP = 'DELETE' OR TG_OP = 'UPDATE' THEN
+        IF OLD.home_goals > OLD.away_goals THEN
+            home_pts := 3; home_w := 1; away_l := 1;
+        ELSIF OLD.home_goals < OLD.away_goals THEN
+            away_pts := 3; away_w := 1; home_l := 1;
+        ELSE
+            home_pts := 1; away_pts := 1; home_d := 1; away_d := 1;
+        END IF;
+
+        UPDATE Standing SET
+            played        = played - 1,
+            won           = won - home_w,
+            drawn         = drawn - home_d,
+            lost          = lost - home_l,
+            goals_for     = goals_for - OLD.home_goals,
+            goals_against = goals_against - OLD.away_goals,
+            points        = points - home_pts
+        WHERE season_id = OLD.season_id AND club_id = OLD.home_club_id;
+
+        UPDATE Standing SET
+            played        = played - 1,
+            won           = won - away_w,
+            drawn         = drawn - away_d,
+            lost          = lost - away_l,
+            goals_for     = goals_for - OLD.away_goals,
+            goals_against = goals_against - OLD.home_goals,
+            points        = points - away_pts
+        WHERE season_id = OLD.season_id AND club_id = OLD.away_club_id;
+
+        IF TG_OP = 'DELETE' THEN
+            RETURN OLD;
+        END IF;
+    END IF;
+    home_pts := 0; away_pts := 0;
+    home_w := 0; home_d := 0; home_l := 0;
+    away_w := 0; away_d := 0; away_l := 0;
+
     IF NEW.home_goals > NEW.away_goals THEN
         home_pts := 3; home_w := 1; away_l := 1;
     ELSIF NEW.home_goals < NEW.away_goals THEN
@@ -117,7 +154,6 @@ BEGIN
         home_pts := 1; away_pts := 1; home_d := 1; away_d := 1;
     END IF;
 
-    -- Ev sahibi takım güncelleme
     INSERT INTO Standing (season_id, club_id, played, won, drawn, lost, goals_for, goals_against, points)
     VALUES (NEW.season_id, NEW.home_club_id, 1, home_w, home_d, home_l, NEW.home_goals, NEW.away_goals, home_pts)
     ON CONFLICT (season_id, club_id) DO UPDATE SET
@@ -129,7 +165,6 @@ BEGIN
         goals_against = Standing.goals_against + EXCLUDED.goals_against,
         points        = Standing.points + EXCLUDED.points;
 
-    -- Deplasman takımı güncelleme
     INSERT INTO Standing (season_id, club_id, played, won, drawn, lost, goals_for, goals_against, points)
     VALUES (NEW.season_id, NEW.away_club_id, 1, away_w, away_d, away_l, NEW.away_goals, NEW.home_goals, away_pts)
     ON CONFLICT (season_id, club_id) DO UPDATE SET
@@ -145,8 +180,9 @@ BEGIN
 END;
 $$;
 
+DROP TRIGGER IF EXISTS trg_update_standing ON Match;
 CREATE TRIGGER trg_update_standing
-AFTER INSERT ON Match
+AFTER INSERT OR UPDATE OR DELETE ON Match
 FOR EACH ROW
 EXECUTE FUNCTION fn_update_standing();
 
@@ -407,13 +443,10 @@ BEGIN
         ('Demo Player', 'Forward', 'Turkey', 1, 0)
     RETURNING player_id INTO test_id;
 
-    UPDATE Player SET club_id = 2
-    WHERE player_id = test_id;
-
-    UPDATE Player SET club_id = 3
-    WHERE player_id = test_id;
-
-    UPDATE Player SET club_id = 4
-    WHERE player_id = test_id;
+    UPDATE Player SET club_id = 2 WHERE player_id = test_id;
+    UPDATE Player SET club_id = 3 WHERE player_id = test_id;
+    UPDATE Player SET club_id = 4 WHERE player_id = test_id;
 END;
 $$;
+
+bu kodu nereye yapıştırıcam onu soruyorum
