@@ -292,7 +292,7 @@ $$;
 -- ==========================================
 
 INSERT INTO Stadium (name, city, capacity) VALUES
-('Atatürk Olimpiyat', 'İstanbul', 76000),
+('ATATURK Olimpiyat', 'İstanbul', 76000),
 ('Şükrü Saracoğlu', 'İstanbul', 50500),
 ('Eryaman Stadyumu', 'Ankara', 20560),
 ('Papara Park', 'Trabzon', 40782);
