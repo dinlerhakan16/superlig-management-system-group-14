@@ -449,4 +449,3 @@ BEGIN
 END;
 $$;
 
-bu kodu nereye yapıştırıcam onu soruyorum
